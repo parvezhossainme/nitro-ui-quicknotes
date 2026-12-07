@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-  namespace = "com.example.quicknotes"
+  namespace = "com.parvezhossainme.quicknotes"
   compileSdk = 36
   ndkVersion = "29.0.14206865"
   defaultConfig {
-    applicationId = "com.example.quicknotes"
+    applicationId = "com.parvezhossainme.quicknotes"
     minSdk = 26
     targetSdk = 36
     versionCode = 1

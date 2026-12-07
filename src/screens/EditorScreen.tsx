@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Keyboard,
   TapGestureRecognizer,
@@ -40,8 +40,9 @@ export function EditorScreen({ route }: { route: { params: Routes['Editor'] } })
   const [confirmDelete, setConfirmDelete] = useState(false)
 
   const canSave = title.trim() !== '' || content.trim() !== ''
+  const didPersistRef = useRef(false)
 
-  const save = useCallback(() => {
+  const persist = useCallback(() => {
     const trimmedTitle = title.trim()
     const trimmedContent = content.trim()
     if (trimmedTitle === '' && trimmedContent === '') return
@@ -51,20 +52,35 @@ export function EditorScreen({ route }: { route: { params: Routes['Editor'] } })
     } else {
       createNote(input)
     }
+  }, [title, content, category, isFavorite, note, createNote, updateNote])
+
+  const save = useCallback(() => {
+    persist()
+    didPersistRef.current = true
     navigation.goBack()
-  }, [title, content, category, isFavorite, note, createNote, updateNote, navigation])
+  }, [persist, navigation])
 
   const close = useCallback(() => {
     if (canSave) {
       save()
     } else {
+      didPersistRef.current = true
       navigation.goBack()
     }
   }, [canSave, save, navigation])
 
+  useEffect(() => {
+    return navigation.addListener('beforeRemove', () => {
+      if (!didPersistRef.current) {
+        persist()
+      }
+    })
+  }, [navigation, persist])
+
   const confirmDeleteAction = useCallback(() => {
     if (note !== undefined) deleteNote(note.id)
     setConfirmDelete(false)
+    didPersistRef.current = true
     navigation.goBack()
   }, [note, deleteNote, navigation])
 
@@ -143,7 +159,7 @@ export function EditorScreen({ route }: { route: { params: Routes['Editor'] } })
           height: 56,
           paddingHorizontal: spacing.md,
         }}
-        style={{ background: colors.surface, cornerRadius: 18 }}
+        style={{ background: colors.inputSurface, cornerRadius: 18 }}
       />
 
       <TextInput
@@ -157,7 +173,7 @@ export function EditorScreen({ route }: { route: { params: Routes['Editor'] } })
           marginTop: spacing.md,
           padding: spacing.md,
         }}
-        style={{ background: colors.surface, cornerRadius: 18 }}
+        style={{ background: colors.inputSurface, cornerRadius: 18 }}
       />
 
       <View layout={{ marginHorizontal: spacing.lg, marginTop: spacing.md }}>

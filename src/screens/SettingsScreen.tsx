@@ -128,6 +128,18 @@ export function SettingsScreen() {
             color={colors.textTertiary}
             layout={{ marginTop: spacing.md, marginBottom: spacing.sm }}
           >
+            Developer
+          </Text>
+          <SectionCard>
+            <Row label="Developed by" value="parvezhossainme" />
+          </SectionCard>
+
+          <Text
+            fontSize={typography.fontSize.caption}
+            fontWeight="semibold"
+            color={colors.textTertiary}
+            layout={{ marginTop: spacing.md, marginBottom: spacing.sm }}
+          >
             Local data
           </Text>
           <SectionCard>

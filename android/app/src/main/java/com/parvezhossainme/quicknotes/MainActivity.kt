@@ -1,4 +1,4 @@
-package com.example.quicknotes
+package com.parvezhossainme.quicknotes
 
 import com.margelo.nitroui.runtime.NitroActivity
 

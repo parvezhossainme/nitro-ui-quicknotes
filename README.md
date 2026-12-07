@@ -97,7 +97,7 @@ Release build:
 bun run android --build-only --release
 ```
 
-The generated Android project lives in `android/` (application ID `com.example.quicknotes`, `minSdk 26`, `compileSdk 36`). Open it in Android Studio to build and run, or use the CLI commands above. Release signing uses the checked-in `android/app/debug.keystore` for convenience; replace it with a real keystore before publishing.
+The generated Android project lives in `android/` (application ID `com.parvezhossainme.quicknotes`, `minSdk 26`, `compileSdk 36`). Open it in Android Studio to build and run, or use the CLI commands above. Release signing uses the checked-in `android/app/debug.keystore` for convenience; replace it with a real keystore before publishing.
 
 ## Releases
 

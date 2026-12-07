@@ -32,7 +32,7 @@ export function SearchBar({ value, onChange, placeholder = 'Search notes' }: Sea
         height: 52,
         borderWidth: 1,
       }}
-      style={{ background: colors.surface, borderColor: colors.border, cornerRadius: 18 }}
+      style={{ background: colors.inputSurface, borderColor: colors.border, cornerRadius: 18 }}
     >
       <TextInput
         ref={inputRef}
