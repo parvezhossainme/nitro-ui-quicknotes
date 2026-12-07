@@ -1,4 +1,9 @@
+import type { Category } from './note'
+
+export type MainTab = 'Home' | 'Categories' | 'Favorites' | 'Settings'
+
 export type Routes = {
-  Home: undefined
-  Editor: { noteId?: string }
+  Main: undefined
+  Editor: { noteId?: string; category?: Category }
+  Search: undefined
 }

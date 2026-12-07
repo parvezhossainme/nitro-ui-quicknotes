@@ -9,11 +9,13 @@ import {
 } from 'react'
 import { loadNotes, saveNotes } from '../storage/noteStorage'
 import { createId } from '../utils/id'
-import type { Note } from '../types/note'
+import type { Category, Note } from '../types/note'
 
 export interface NoteInput {
   title: string
   content: string
+  category: Category
+  isFavorite: boolean
 }
 
 interface NotesContextValue {
@@ -21,7 +23,8 @@ interface NotesContextValue {
   createNote: (input: NoteInput) => Note
   updateNote: (id: string, input: NoteInput) => void
   deleteNote: (id: string) => void
-  togglePin: (id: string) => void
+  toggleFavorite: (id: string) => void
+  clearAllNotes: () => void
   getNote: (id: string) => Note | undefined
 }
 
@@ -44,9 +47,10 @@ export function NotesProvider({ children }: { children: ReactNode }) {
       id: createId(),
       title: input.title,
       content: input.content,
+      category: input.category,
+      isFavorite: input.isFavorite,
       createdAt: now,
       updatedAt: now,
-      isPinned: false,
     }
     setNotes((previous) => [note, ...previous])
     return note
@@ -56,7 +60,14 @@ export function NotesProvider({ children }: { children: ReactNode }) {
     setNotes((previous) =>
       previous.map((note) =>
         note.id === id
-          ? { ...note, title: input.title, content: input.content, updatedAt: Date.now() }
+          ? {
+              ...note,
+              title: input.title,
+              content: input.content,
+              category: input.category,
+              isFavorite: input.isFavorite,
+              updatedAt: Date.now(),
+            }
           : note,
       ),
     )
@@ -66,19 +77,31 @@ export function NotesProvider({ children }: { children: ReactNode }) {
     setNotes((previous) => previous.filter((note) => note.id !== id))
   }, [])
 
-  const togglePin = useCallback((id: string) => {
+  const toggleFavorite = useCallback((id: string) => {
     setNotes((previous) =>
       previous.map((note) =>
-        note.id === id ? { ...note, isPinned: !note.isPinned } : note,
+        note.id === id ? { ...note, isFavorite: !note.isFavorite } : note,
       ),
     )
+  }, [])
+
+  const clearAllNotes = useCallback(() => {
+    setNotes([])
   }, [])
 
   const getNote = useCallback((id: string) => notes.find((note) => note.id === id), [notes])
 
   const value = useMemo<NotesContextValue>(
-    () => ({ notes, createNote, updateNote, deleteNote, togglePin, getNote }),
-    [notes, createNote, updateNote, deleteNote, togglePin, getNote],
+    () => ({
+      notes,
+      createNote,
+      updateNote,
+      deleteNote,
+      toggleFavorite,
+      clearAllNotes,
+      getNote,
+    }),
+    [notes, createNote, updateNote, deleteNote, toggleFavorite, clearAllNotes, getNote],
   )
 
   return <NotesContext.Provider value={value}>{children}</NotesContext.Provider>

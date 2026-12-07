@@ -12,40 +12,55 @@ export interface ThemeColors {
   border: string
   danger: string
   onDanger: string
-  pin: string
+  favorite: string
   shadow: string
+  lavender: string
+  peach: string
+  pink: string
+  mint: string
+  lightBlue: string
 }
 
 export const lightColors: ThemeColors = {
-  background: '#F5F6F8',
+  background: '#F7F5FA',
   surface: '#FFFFFF',
-  surfaceVariant: '#ECEEF2',
-  primary: '#2563EB',
-  onPrimary: '#FFFFFF',
-  textPrimary: '#111827',
-  textSecondary: '#4B5563',
-  textTertiary: '#9CA3AF',
-  border: '#E4E7EC',
-  danger: '#DC2626',
+  surfaceVariant: '#F1EEF6',
+  primary: '#DDA8E9',
+  onPrimary: '#292633',
+  textPrimary: '#292633',
+  textSecondary: '#85818D',
+  textTertiary: '#ABA6B4',
+  border: '#E9E4F0',
+  danger: '#E5484D',
   onDanger: '#FFFFFF',
-  pin: '#F59E0B',
-  shadow: 'rgba(17, 24, 39, 0.14)',
+  favorite: '#E8932B',
+  shadow: 'rgba(41, 38, 51, 0.14)',
+  lavender: '#D8C9F2',
+  peach: '#FFD2C5',
+  pink: '#F5C7D8',
+  mint: '#D1EBDD',
+  lightBlue: '#D3E6F7',
 }
 
 export const darkColors: ThemeColors = {
-  background: '#0B0F17',
-  surface: '#161C28',
-  surfaceVariant: '#1F2836',
-  primary: '#60A5FA',
-  onPrimary: '#0B0F17',
-  textPrimary: '#F3F4F6',
-  textSecondary: '#CBD5E1',
-  textTertiary: '#6B7280',
-  border: '#2A3442',
-  danger: '#F87171',
-  onDanger: '#0B0F17',
-  pin: '#FBBF24',
-  shadow: 'rgba(0, 0, 0, 0.5)',
+  background: '#17141C',
+  surface: '#221E29',
+  surfaceVariant: '#2B2533',
+  primary: '#DDA8E9',
+  onPrimary: '#17141C',
+  textPrimary: '#F1EEF6',
+  textSecondary: '#B7B1C0',
+  textTertiary: '#7A7486',
+  border: '#332D3D',
+  danger: '#FF8A8E',
+  onDanger: '#17141C',
+  favorite: '#F6C15B',
+  shadow: 'rgba(0, 0, 0, 0.45)',
+  lavender: '#D8C9F2',
+  peach: '#FFD2C5',
+  pink: '#F5C7D8',
+  mint: '#D1EBDD',
+  lightBlue: '#D3E6F7',
 }
 
 export function useTheme(): ThemeColors {

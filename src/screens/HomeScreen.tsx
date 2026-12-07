@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import {
   ScrollView,
   ScrollViewContent,
@@ -10,146 +10,214 @@ import {
 import { useNavigation, type StackNavigationProp } from 'nitro-ui-navigation'
 import { EmptyState } from '../components/EmptyState'
 import { NoteCard } from '../components/NoteCard'
-import { SearchBar } from '../components/SearchBar'
+import { PillChip } from '../components/PillChip'
 import { useNotes } from '../hooks/useNotes'
+import { useWindowSize } from '../hooks/useWindowSize'
 import { useTheme } from '../theme/colors'
+import { linearGradient } from '../theme/gradients'
 import { spacing } from '../theme/spacing'
 import { typography } from '../theme/typography'
+import { CATEGORIES, type Category, type Note } from '../types/note'
 import type { Routes } from '../types/navigation'
-import type { Note } from '../types/note'
 
-type HomeNavigation = StackNavigationProp<Routes, 'Home'>
+type HomeNavigation = StackNavigationProp<Routes, 'Main'>
 
-function SectionHeader({ text }: { text: string }) {
-  const colors = useTheme()
-  return (
-    <Text
-      fontSize={typography.fontSize.caption}
-      fontWeight="semibold"
-      color={colors.textTertiary}
-      layout={{ marginTop: spacing.md, marginBottom: spacing.sm }}
-    >
-      {text}
-    </Text>
-  )
+function getGreeting(): string {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning!'
+  if (hour < 17) return 'Good afternoon!'
+  return 'Good evening!'
 }
 
-export function HomeScreen() {
+interface HomeScreenProps {
+  selectedCategory: Category | null
+  onSelectCategory: (category: Category | null) => void
+}
+
+export function HomeScreen({ selectedCategory, onSelectCategory }: HomeScreenProps) {
   const insets = useSafeAreaInsets()
   const colors = useTheme()
   const navigation = useNavigation<HomeNavigation>()
-  const { notes, togglePin } = useNotes()
-  const [search, setSearch] = useState('')
+  const { notes, toggleFavorite } = useNotes()
+  const { width } = useWindowSize()
+  const twoColumns = width >= 380
 
   const addGesture = useMemo(() => {
-    const gesture = new TapGestureRecognizer()
-    gesture.onTap = () => navigation.push('Editor', {})
-    return gesture
+    const recognizer = new TapGestureRecognizer()
+    recognizer.onTap = () => navigation.push('Editor', {})
+    return recognizer
+  }, [navigation])
+
+  const searchGesture = useMemo(() => {
+    const recognizer = new TapGestureRecognizer()
+    recognizer.onTap = () => navigation.push('Search')
+    return recognizer
+  }, [navigation])
+
+  const heroGesture = useMemo(() => {
+    const recognizer = new TapGestureRecognizer()
+    recognizer.onTap = () => navigation.push('Editor', {})
+    return recognizer
   }, [navigation])
 
   const filtered = useMemo(() => {
-    const query = search.trim().toLowerCase()
-    if (query === '') return notes
-    return notes.filter(
-      (note) =>
-        note.title.toLowerCase().includes(query) || note.content.toLowerCase().includes(query),
-    )
-  }, [notes, search])
+    if (selectedCategory === null) return notes
+    return notes.filter((note) => note.category === selectedCategory)
+  }, [notes, selectedCategory])
 
-  const sorted = useMemo(() => {
-    return [...filtered].sort((a, b) => {
-      if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1
-      return b.updatedAt - a.updatedAt
-    })
-  }, [filtered])
-
-  const pinned = sorted.filter((note) => note.isPinned)
-  const others = sorted.filter((note) => !note.isPinned)
+  const sorted = useMemo(() => [...filtered].sort((a, b) => b.updatedAt - a.updatedAt), [filtered])
 
   const openNote = (note: Note) => navigation.push('Editor', { noteId: note.id })
 
+  const cardWidth = twoColumns ? '48%' : '100%'
+
   return (
     <View layout={{ flex: 1 }} style={{ background: colors.background }}>
-      <View
-        layout={{
-          paddingTop: insets.top + spacing.lg,
-          paddingHorizontal: spacing.lg,
-          paddingBottom: spacing.md,
-        }}
-      >
-        <Text fontSize={typography.fontSize.hero} fontWeight="bold" color={colors.textPrimary}>
-          Quick Notes
-        </Text>
-        <View layout={{ marginTop: spacing.lg }}>
-          <SearchBar value={search} onChange={setSearch} />
-        </View>
-      </View>
+      <ScrollView layout={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+        <ScrollViewContent
+          layout={{
+            paddingTop: insets.top + spacing.lg,
+            paddingHorizontal: spacing.lg,
+            paddingBottom: spacing.xxxl,
+          }}
+        >
+          <View layout={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <View layout={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View
+                layout={{ width: 42, height: 42, justifyContent: 'center', alignItems: 'center' }}
+                style={{
+                  background: linearGradient([colors.primary, colors.lavender], { x: 0, y: 0 }, { x: 1, y: 1 }),
+                  cornerRadius: 15,
+                }}
+              >
+                <Text color={colors.onPrimary} fontSize={20} fontWeight="bold" numberOfLines={1}>
+                  Q
+                </Text>
+              </View>
+              <Text
+                fontSize={typography.fontSize.title}
+                fontWeight="bold"
+                color={colors.textPrimary}
+                layout={{ marginLeft: spacing.sm }}
+              >
+                QuickNotes
+              </Text>
+            </View>
+          </View>
 
-      {notes.length === 0 ? (
-        <EmptyState
-          symbol="✎"
-          title="No notes yet"
-          message="Tap the + button to create your first note."
-        />
-      ) : filtered.length === 0 ? (
-        <EmptyState symbol="∅" title="No results" message="Try a different search." />
-      ) : (
-        <ScrollView layout={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-          <ScrollViewContent
+          <Text fontSize={typography.fontSize.hero} fontWeight="bold" color={colors.textPrimary} layout={{ marginTop: spacing.xl }}>
+            {getGreeting()}
+          </Text>
+          <Text fontSize={typography.fontSize.body} color={colors.textSecondary} layout={{ marginTop: spacing.xs }}>
+            What's on your mind today?
+          </Text>
+
+          <View
             layout={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: spacing.lg,
               paddingHorizontal: spacing.lg,
-              paddingTop: spacing.xs,
-              paddingBottom: insets.bottom + 96,
+              height: 52,
+              borderWidth: 1,
             }}
+            style={{ background: colors.surface, borderColor: colors.border, cornerRadius: 18 }}
+            gestureRecognizers={[searchGesture]}
           >
-            {pinned.length > 0 ? (
-              <>
-                <SectionHeader text="Pinned" />
-                {pinned.map((note) => (
-                  <NoteCard
-                    key={note.id}
-                    note={note}
-                    onPress={() => openNote(note)}
-                    onTogglePin={() => togglePin(note.id)}
-                  />
-                ))}
-              </>
-            ) : null}
-            {others.length > 0 ? (
-              <>
-                <SectionHeader text="Notes" />
-                {others.map((note) => (
-                  <NoteCard
-                    key={note.id}
-                    note={note}
-                    onPress={() => openNote(note)}
-                    onTogglePin={() => togglePin(note.id)}
-                  />
-                ))}
-              </>
-            ) : null}
-          </ScrollViewContent>
-        </ScrollView>
-      )}
+            <Text color={colors.textTertiary} fontSize={typography.fontSize.body} numberOfLines={1}>
+              {'\u2315'}
+            </Text>
+            <Text
+              color={colors.textTertiary}
+              fontSize={typography.fontSize.body}
+              numberOfLines={1}
+              layout={{ marginLeft: spacing.sm }}
+            >
+              Search notes
+            </Text>
+          </View>
+
+          <View layout={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.lg }}>
+            <PillChip label="All" selected={selectedCategory === null} onPress={() => onSelectCategory(null)} />
+            {CATEGORIES.map((category) => (
+              <PillChip
+                key={category}
+                label={category}
+                selected={selectedCategory === category}
+                onPress={() => onSelectCategory(category)}
+              />
+            ))}
+          </View>
+
+          <View
+            layout={{ marginTop: spacing.xl, padding: spacing.xl }}
+            style={{
+              background: linearGradient([colors.peach, colors.lavender, colors.lightBlue], { x: 0, y: 0 }, { x: 1, y: 1 }),
+              cornerRadius: 26,
+            }}
+            gestureRecognizers={[heroGesture]}
+          >
+            <Text fontSize={typography.fontSize.title} fontWeight="bold" color="#292633" numberOfLines={1}>
+              Capture your thoughts
+            </Text>
+            <Text fontSize={typography.fontSize.body} color="#6B6477" layout={{ marginTop: spacing.xs }}>
+              Tap to write a new note
+            </Text>
+          </View>
+
+          <Text
+            fontSize={typography.fontSize.caption}
+            fontWeight="semibold"
+            color={colors.textTertiary}
+            layout={{ marginTop: spacing.xl, marginBottom: spacing.md }}
+          >
+            Recent Notes
+          </Text>
+
+          {sorted.length === 0 ? (
+            <EmptyState
+              symbol={'\u270E'}
+              title={selectedCategory === null ? 'No notes yet' : `No ${selectedCategory} notes`}
+              message={
+                selectedCategory === null
+                  ? 'Tap the + button to capture your first thought.'
+                  : 'Try another category or create a new note.'
+              }
+            />
+          ) : (
+            <View layout={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+              {sorted.map((note) => (
+                <NoteCard
+                  key={note.id}
+                  note={note}
+                  width={cardWidth}
+                  onPress={() => openNote(note)}
+                  onToggleFavorite={() => toggleFavorite(note.id)}
+                />
+              ))}
+            </View>
+          )}
+        </ScrollViewContent>
+      </ScrollView>
 
       <View
         layout={{
           position: 'absolute',
           right: spacing.xl,
-          bottom: insets.bottom + spacing.xl,
-          width: 56,
-          height: 56,
+          bottom: spacing.xl,
+          width: 60,
+          height: 60,
           justifyContent: 'center',
           alignItems: 'center',
         }}
         style={{
-          background: colors.primary,
-          cornerRadius: 28,
-          boxShadow: [{ offsetX: 0, offsetY: 4, blurRadius: 12, color: colors.shadow }],
+          background: linearGradient([colors.primary, colors.lavender], { x: 0, y: 0 }, { x: 1, y: 1 }),
+          cornerRadius: 30,
+          boxShadow: [{ offsetX: 0, offsetY: 6, blurRadius: 18, color: colors.shadow }],
         }}
         gestureRecognizers={[addGesture]}
       >
-        <Text color={colors.onPrimary} fontSize={30} fontWeight="medium">
+        <Text color={colors.onPrimary} fontSize={32} fontWeight="medium" numberOfLines={1}>
           +
         </Text>
       </View>

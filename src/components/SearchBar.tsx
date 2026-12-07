@@ -7,19 +7,20 @@ import { typography } from '../theme/typography'
 interface SearchBarProps {
   value: string
   onChange: (value: string) => void
+  placeholder?: string
 }
 
-export function SearchBar({ value, onChange }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder = 'Search notes' }: SearchBarProps) {
   const colors = useTheme()
   const inputRef = useRef<TextInputRef>(null)
 
   const clearGesture = useMemo(() => {
-    const gesture = new TapGestureRecognizer()
-    gesture.onTap = () => {
+    const recognizer = new TapGestureRecognizer()
+    recognizer.onTap = () => {
       inputRef.current?.setText('')
       onChange('')
     }
-    return gesture
+    return recognizer
   }, [onChange])
 
   return (
@@ -27,15 +28,15 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
       layout={{
         flexDirection: 'row',
         alignItems: 'center',
-        paddingHorizontal: spacing.md,
-        height: 48,
+        paddingHorizontal: spacing.lg,
+        height: 52,
         borderWidth: 1,
       }}
-      style={{ background: colors.surface, borderColor: colors.border, cornerRadius: 12 }}
+      style={{ background: colors.surface, borderColor: colors.border, cornerRadius: 18 }}
     >
       <TextInput
         ref={inputRef}
-        placeholder="Search notes"
+        placeholder={placeholder}
         onTextChanged={(change) => onChange(change.text)}
         layout={{ flex: 1 }}
       />
