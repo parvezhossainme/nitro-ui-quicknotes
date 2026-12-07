@@ -4,7 +4,6 @@ export interface ThemeColors {
   background: string
   surface: string
   surfaceVariant: string
-  inputSurface: string
   primary: string
   onPrimary: string
   textPrimary: string
@@ -26,7 +25,6 @@ export const lightColors: ThemeColors = {
   background: '#F7F5FA',
   surface: '#FFFFFF',
   surfaceVariant: '#F1EEF6',
-  inputSurface: '#FFFFFF',
   primary: '#DDA8E9',
   onPrimary: '#292633',
   textPrimary: '#292633',
@@ -48,7 +46,6 @@ export const darkColors: ThemeColors = {
   background: '#17141C',
   surface: '#221E29',
   surfaceVariant: '#2B2533',
-  inputSurface: '#F1EEF6',
   primary: '#DDA8E9',
   onPrimary: '#17141C',
   textPrimary: '#F1EEF6',

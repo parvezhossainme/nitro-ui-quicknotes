@@ -159,7 +159,7 @@ export function EditorScreen({ route }: { route: { params: Routes['Editor'] } })
           height: 56,
           paddingHorizontal: spacing.md,
         }}
-        style={{ background: colors.inputSurface, cornerRadius: 18 }}
+        style={{ background: colors.surface, cornerRadius: 18 }}
       />
 
       <TextInput
@@ -173,7 +173,7 @@ export function EditorScreen({ route }: { route: { params: Routes['Editor'] } })
           marginTop: spacing.md,
           padding: spacing.md,
         }}
-        style={{ background: colors.inputSurface, cornerRadius: 18 }}
+        style={{ background: colors.surface, cornerRadius: 18 }}
       />
 
       <View layout={{ marginHorizontal: spacing.lg, marginTop: spacing.md }}>
