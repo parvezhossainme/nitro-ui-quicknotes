@@ -4,6 +4,11 @@ set -euo pipefail
 # Make sure Bun is on PATH (installed to ~/.bun/bin).
 export PATH="$HOME/.bun/bin:$PATH"
 
+# Make the SDK's bundled CMake/Ninja available to the toolchain check and build.
+if [[ -n "${ANDROID_HOME:-}" ]]; then
+  export PATH="$ANDROID_HOME/cmake/3.22.1/bin:$PATH"
+fi
+
 # Resolve the project root (where this script lives).
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
