@@ -1,5 +1,7 @@
 # Quick Notes
 
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black) ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white) ![NitroUI](https://img.shields.io/badge/NitroUI-000000?style=for-the-badge) ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white)
+
 A native Android notes app built with **NitroUI**, React, and TypeScript. Quick Notes stores everything on-device with MMKV — no backend, no accounts, no internet dependency.
 
 ## Features
@@ -21,6 +23,23 @@ A native Android notes app built with **NitroUI**, React, and TypeScript. Quick 
 - **[nitro-ui-navigation](https://nitro-ui.com/docs/navigation)** 0.4.0 — native stack navigation (AndroidX Fragments)
 - **[nitro-mmkv](https://nitro-ui.com/docs/storage)** 0.4.0 — synchronous MMKV on-device storage
 - **React** 19.3.0 and **TypeScript** 7 (strict mode)
+
+## Languages & tools
+
+| Language | Role |
+|---|---|
+| TypeScript (strict) | App logic, UI, and state |
+| Kotlin | Android native modules and Gradle glue |
+| Swift | iOS native project (generated, optional) |
+| C / C++ | NDK runtime via NitroUI and libwebsockets |
+
+| Tool | Purpose |
+|---|---|
+| Bun | Package manager and dev runner |
+| NitroUI CLI | Codegen, native module autolinking, and build orchestration |
+| Gradle (AGP 8.13) | Android build |
+| CMake 3.22.1 + Ninja | NDK native compilation |
+| MMKV | On-device storage |
 
 ## Prerequisites
 
@@ -79,6 +98,27 @@ bun run android --build-only --release
 ```
 
 The generated Android project lives in `android/` (application ID `com.example.quicknotes`, `minSdk 26`, `compileSdk 36`). Open it in Android Studio to build and run, or use the CLI commands above. Release signing uses the checked-in `android/app/debug.keystore` for convenience; replace it with a real keystore before publishing.
+
+## Releases
+
+Release APKs are built and published automatically by the [Release APK](.github/workflows/release-apk.yml) workflow. The signed APK is attached to each GitHub Release as `QuickNotes-<tag>.apk`.
+
+Download the latest build from the [Releases page](https://github.com/parvezhossainme/notes-NitroUI_app/releases).
+
+To publish a release, push a version tag:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+To build the release APK locally without a device:
+
+```sh
+bun run android --build-only --release
+```
+
+The local output is `android/app/build/outputs/apk/release/app-release.apk`.
 
 ## Architecture
 
