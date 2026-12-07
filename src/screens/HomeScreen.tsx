@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import {
+  Image,
   ScrollView,
   ScrollViewContent,
   TapGestureRecognizer,
@@ -8,6 +9,7 @@ import {
   useSafeAreaInsets,
 } from 'nitro-ui-renderer'
 import { useNavigation, type StackNavigationProp } from 'nitro-ui-navigation'
+import logo from '../assets/logo.svg'
 import { EmptyState } from '../components/EmptyState'
 import { NoteCard } from '../components/NoteCard'
 import { PillChip } from '../components/PillChip'
@@ -83,17 +85,7 @@ export function HomeScreen({ selectedCategory, onSelectCategory }: HomeScreenPro
         >
           <View layout={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View layout={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View
-                layout={{ width: 42, height: 42, justifyContent: 'center', alignItems: 'center' }}
-                style={{
-                  background: linearGradient([colors.primary, colors.lavender], { x: 0, y: 0 }, { x: 1, y: 1 }),
-                  cornerRadius: 15,
-                }}
-              >
-                <Text color={colors.onPrimary} fontSize={20} fontWeight="bold" numberOfLines={1}>
-                  Q
-                </Text>
-              </View>
+              <Image image={logo} resizeMode="contain" layout={{ width: 42, height: 42 }} />
               <Text
                 fontSize={typography.fontSize.title}
                 fontWeight="bold"

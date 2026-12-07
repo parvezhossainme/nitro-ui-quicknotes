@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { AnimationCurve, Text, View, type ViewRef } from 'nitro-ui-renderer'
+import { AnimationCurve, Image, Text, View, type ViewRef } from 'nitro-ui-renderer'
+import logo from '../assets/logo.svg'
 import { useTheme } from '../theme/colors'
-import { linearGradient } from '../theme/gradients'
 import { spacing } from '../theme/spacing'
 import { typography } from '../theme/typography'
 
@@ -59,20 +59,17 @@ export function SplashScreen({ onFinish }: SplashScreenProps) {
       }}
       style={{ background: colors.background }}
     >
-      <View
-        ref={logoRef}
-        layout={{ width: 92, height: 92, justifyContent: 'center', alignItems: 'center' }}
-        style={{
-          background: linearGradient([colors.primary, colors.lavender, colors.lightBlue], { x: 0, y: 0 }, { x: 1, y: 1 }),
-          cornerRadius: 32,
-          opacity: 0,
-          scale: 0.7,
-          boxShadow: [{ offsetX: 0, offsetY: 10, blurRadius: 30, color: colors.shadow }],
-        }}
-      >
-        <Text color={colors.onPrimary} fontSize={40} fontWeight="bold" numberOfLines={1}>
-          Q
-        </Text>
+      <View ref={logoRef} layout={{ width: 92, height: 92 }} style={{ opacity: 0, scale: 0.7 }}>
+        <Image
+          image={logo}
+          resizeMode="contain"
+          layout={{ width: 92, height: 92 }}
+          style={{
+            filter: [
+              { dropShadow: { offsetX: 0, offsetY: 10, color: colors.shadow, standardDeviation: 18 } },
+            ],
+          }}
+        />
       </View>
 
       <Text

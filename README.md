@@ -101,7 +101,7 @@ The generated Android project lives in `android/` (application ID `com.parvezhos
 
 ## Releases
 
-Release APKs are built and published automatically by the [Release APK](.github/workflows/release-apk.yml) workflow. The signed APK is attached to each GitHub Release as `QuickNotes-<tag>.apk`.
+Release APKs are built and published automatically by the [Release APK](.github/workflows/release-apk.yml) workflow. The signed APK is attached to each GitHub Release as `QuickNotes-<tag>.apk`. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Download the latest build from the [Releases page](https://github.com/parvezhossainme/notes-NitroUI_app/releases).
 
