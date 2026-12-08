@@ -9,13 +9,15 @@ import {
 } from 'react'
 import { loadNotes, saveNotes } from '../storage/noteStorage'
 import { createId } from '../utils/id'
-import type { Category, Note } from '../types/note'
+import type { Category, Note, NoteLock } from '../types/note'
 
 export interface NoteInput {
   title: string
   content: string
   category: Category
   isFavorite: boolean
+  isLocked: boolean
+  lock?: NoteLock
 }
 
 interface NotesContextValue {
@@ -49,6 +51,8 @@ export function NotesProvider({ children }: { children: ReactNode }) {
       content: input.content,
       category: input.category,
       isFavorite: input.isFavorite,
+      isLocked: input.isLocked,
+      ...(input.lock !== undefined ? { lock: input.lock } : {}),
       createdAt: now,
       updatedAt: now,
     }
@@ -58,18 +62,24 @@ export function NotesProvider({ children }: { children: ReactNode }) {
 
   const updateNote = useCallback((id: string, input: NoteInput) => {
     setNotes((previous) =>
-      previous.map((note) =>
-        note.id === id
-          ? {
-              ...note,
-              title: input.title,
-              content: input.content,
-              category: input.category,
-              isFavorite: input.isFavorite,
-              updatedAt: Date.now(),
-            }
-          : note,
-      ),
+      previous.map((note) => {
+        if (note.id !== id) return note
+        const updated: Note = {
+          ...note,
+          title: input.title,
+          content: input.content,
+          category: input.category,
+          isFavorite: input.isFavorite,
+          isLocked: input.isLocked,
+          updatedAt: Date.now(),
+        }
+        if (input.lock !== undefined) {
+          updated.lock = input.lock
+        } else {
+          delete updated.lock
+        }
+        return updated
+      }),
     )
   }, [])
 

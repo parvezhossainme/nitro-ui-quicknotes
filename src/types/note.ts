@@ -2,6 +2,13 @@ export const CATEGORIES = ['Personal', 'Work', 'Ideas', 'Study', 'Other'] as con
 
 export type Category = (typeof CATEGORIES)[number]
 
+export interface NoteLock {
+  salt: string
+  iv: string
+  ciphertext: string
+  verifier: string
+}
+
 export interface Note {
   id: string
   title: string
@@ -10,4 +17,6 @@ export interface Note {
   isFavorite: boolean
   createdAt: number
   updatedAt: number
+  isLocked: boolean
+  lock?: NoteLock
 }

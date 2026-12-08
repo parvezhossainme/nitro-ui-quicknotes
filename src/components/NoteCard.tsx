@@ -13,10 +13,24 @@ interface NoteCardProps {
   width?: LayoutLength
 }
 
+const LOCK = '\uD83D\uDD12'
+
 export function NoteCard({ note, onPress, onToggleFavorite, width }: NoteCardProps) {
   const title = note.title.trim() === '' ? 'Untitled' : note.title
 
-  const openGesture = useMemo(() => {
+  const openTitleGesture = useMemo(() => {
+    const recognizer = new TapGestureRecognizer()
+    recognizer.onTap = onPress
+    return recognizer
+  }, [onPress])
+
+  const openPreviewGesture = useMemo(() => {
+    const recognizer = new TapGestureRecognizer()
+    recognizer.onTap = onPress
+    return recognizer
+  }, [onPress])
+
+  const openFooterGesture = useMemo(() => {
     const recognizer = new TapGestureRecognizer()
     recognizer.onTap = onPress
     return recognizer
@@ -39,7 +53,7 @@ export function NoteCard({ note, onPress, onToggleFavorite, width }: NoteCardPro
       }}
     >
       <View layout={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <View layout={{ flex: 1 }} gestureRecognizers={[openGesture]}>
+        <View layout={{ flex: 1 }} gestureRecognizers={[openTitleGesture]}>
           <Text
             fontSize={typography.fontSize.title}
             fontWeight="semibold"
@@ -48,7 +62,7 @@ export function NoteCard({ note, onPress, onToggleFavorite, width }: NoteCardPro
             ellipsizeMode="tail"
             lineHeight={24}
           >
-            {title}
+            {note.isLocked ? `${LOCK} ${title}` : title}
           </Text>
         </View>
         <View layout={{ paddingLeft: spacing.sm }} gestureRecognizers={[favoriteGesture]}>
@@ -62,7 +76,19 @@ export function NoteCard({ note, onPress, onToggleFavorite, width }: NoteCardPro
         </View>
       </View>
 
-      {note.content.trim() !== '' ? (
+      {note.isLocked ? (
+        <Text
+          fontSize={typography.fontSize.body}
+          color="#6B6477"
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          lineHeight={typography.lineHeight.body}
+          layout={{ marginTop: spacing.sm }}
+          gestureRecognizers={[openPreviewGesture]}
+        >
+          Locked
+        </Text>
+      ) : note.content.trim() !== '' ? (
         <Text
           fontSize={typography.fontSize.body}
           color="#6B6477"
@@ -70,6 +96,7 @@ export function NoteCard({ note, onPress, onToggleFavorite, width }: NoteCardPro
           ellipsizeMode="tail"
           lineHeight={typography.lineHeight.body}
           layout={{ marginTop: spacing.sm }}
+          gestureRecognizers={[openPreviewGesture]}
         >
           {note.content}
         </Text>
@@ -82,6 +109,7 @@ export function NoteCard({ note, onPress, onToggleFavorite, width }: NoteCardPro
           alignItems: 'center',
           marginTop: spacing.md,
         }}
+        gestureRecognizers={[openFooterGesture]}
       >
         <View
           layout={{ paddingHorizontal: spacing.sm, paddingVertical: 2 }}
